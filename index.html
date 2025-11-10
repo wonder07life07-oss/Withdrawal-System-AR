@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام السحب المصرفي</title>
+    <style>
+        /* تنسيقات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .bank-card {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bank-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        .bank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .bank-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fdbb2d;
+        }
+
+        .chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .chip::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        .card-number {
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin: 25px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .card-holder, .expiry-date {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* نموذج السحب */
+        .withdrawal-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1a2a6c;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #1a2a6c;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.2);
+        }
+
+        .amount-input {
+            position: relative;
+        }
+
+        .currency {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-weight: bold;
+        }
+
+        .amount-input input {
+            padding-left: 45px;
+        }
+
+        .withdraw-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a2a6c, #203a43);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .withdraw-btn:hover {
+            background: linear-gradient(135deg, #203a43, #1a2a6c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* تأثيرات إضافية */
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(253, 187, 45, 0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(253, 187, 45, 0.8), 0 0 30px rgba(253, 187, 45, 0.6);
+            }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .bank-card, .withdrawal-form {
+                padding: 20px;
+            }
+            
+            .card-number {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- بطاقة المصرف -->
+        <div class="bank-card glow">
+            <div class="bank-header">
+                <div class="bank-logo">البنك الدولي</div>
+                <div class="chip"></div>
+            </div>
+            <div class="card-number">**** **** **** 1234</div>
+            <div class="card-details">
+                <div class="card-holder">
+                    <div class="label">حامل البطاقة</div>
+                    <div class="value">أحمد محمد</div>
+                </div>
+                <div class="expiry-date">
+                    <div class="label">صالح حتى</div>
+                    <div class="value">12/25</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- نموذج السحب -->
+        <div class="withdrawal-form">
+            <h2 class="form-title">سحب مبلغ مالي</h2>
+            <form id="withdrawalForm">
+                <div class="input-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="accountNumber">رقم الحساب</label>
+                    <input type="text" id="accountNumber" placeholder="أدخل رقم الحساب" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">الرمز السري</label>
+                    <input type="password" id="password" placeholder="أدخل الرمز السري" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">المبلغ المراد سحبه</label>
+                    <div class="amount-input">
+                        <span class="currency">$</span>
+                        <input type="number" id="amount" placeholder="0.00" min="1" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="currencyType">نوع العملة</label>
+                    <select id="currencyType" required>
+                        <option value="USD">دولار أمريكي (USD)</option>
+                        <option value="EUR">يورو (EUR)</option>
+                        <option value="GBP">جنيه إسترليني (GBP)</option>
+                        <option value="SAR">ريال سعودي (SAR)</option>
+                        <option value="AED">درهم إماراتي (AED)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="withdraw-btn">سحب المبلغ</button>
+            </form>
+            <p class="security-note">جميع معاملاتك محمية بتقنيات التشفير المتقدمة</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('withdrawalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع البيانات من النموذج
+            const fullName = document.getElementById('fullName').value;
+            const accountNumber = document.getElementById('accountNumber').value;
+            const amount = document.getElementById('amount').value;
+            const currency = document.getElementById('currencyType').value;
+            
+            // عرض رسالة نجاح
+            alert(`تمت عملية السحب بنجاح!\n\nالاسم: ${fullName}\nرقم الحساب: ${accountNumber}\nالمبلغ: ${amount} ${currency}`);
+            
+            // إعادة تعيين النموذج
+            this.reset();
+        });
+
+        // تأثيرات تفاعلية للحقول
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentNode.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentNode.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+  </html>
